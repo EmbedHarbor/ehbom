@@ -3,6 +3,7 @@ package cli
 import (
 	"bufio"
 	"bytes"
+	"fmt"
 	"io"
 	"slices"
 	"strings"
@@ -95,5 +96,34 @@ func TestPickerProductCancellation(t *testing.T) {
 		if value, err := step.value(in, io.Discard); err != nil || value != nil {
 			t.Fatalf("blank answer %d became an assertion", i)
 		}
+	}
+}
+
+func TestPickerProductReferenceLimit(t *testing.T) {
+	var components []any
+	add := func(i int) {
+		ref := fmt.Sprintf("lib-%02d", i)
+		components = append(components, c.Object{"bom-ref": ref, "name": ref})
+	}
+	for i := 1; i <= 16; i++ {
+		add(i)
+	}
+
+	var out bytes.Buffer
+	refs, err := pickProductRefs(c.Object{"components": components}, &out)
+	if err != nil || len(refs) != 16 || !strings.Contains(out.String(), "lib-16") || strings.Contains(out.String(), "more.") {
+		t.Fatal(err, out.String())
+	}
+
+	add(17)
+	out.Reset()
+	refs, err = pickProductRefs(c.Object{"components": components}, &out)
+	shown := strings.Count(out.String(), "\n  \"")
+	if err != nil || len(refs) != 17 || shown != 16 || !strings.Contains(out.String(), "1 more.") || strings.Contains(out.String(), "lib-17") {
+		t.Fatal(err, out.String())
+	}
+
+	if got, ok := pickDirectRefs("lib-17", refs); !ok || !slices.Equal(got, []string{"lib-17"}) {
+		t.Fatal("rejected a valid reference that was left off the screen")
 	}
 }
