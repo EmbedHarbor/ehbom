@@ -108,6 +108,38 @@ echo "exit: $?"
 
 For SPDX 2.3 JSON, the default Format profile checks JSON syntax, validates the file against the bundled schema and checks selected model rules, such as whether element identifiers are unique. It leaves the contents of external documents unchecked. Add `--profile all` to include the CISA, BSI and CRA checks.
 
+### Resolve a local license reference
+
+A package can name a license that is not on the SPDX License List. Try setting the
+first package's concluded license to a local identifier without defining it.
+These examples require `jq`; they send a modified copy to the CLI on standard
+input and leave the fixture unchanged.
+
+```sh
+jq '.packages[0].licenseConcluded = "LicenseRef-Lab"' testdata/spdx-valid.json |
+  ./ehbom validate -
+echo "exit: $?"
+```
+
+The Format profile reports `BLOCK` with `Missing SPDX license reference.` and
+exits 1. The identifier is well formed, but nothing in the document defines it.
+
+```sh
+jq '.packages[0].licenseConcluded = "LicenseRef-Lab"
+    | .hasExtractedLicensingInfos += [{
+        "licenseId": "LicenseRef-Lab",
+        "extractedText": "Invented license text for this lab fixture only."
+      }]' testdata/spdx-valid.json |
+  ./ehbom validate -
+echo "exit: $?"
+```
+
+This time the Format profile reports `ALLOW` and exits 0. In a real release,
+follow the package's local identifier to the matching `licenseId` in the
+document's `hasExtractedLicensingInfos` and read its `extractedText`. Check
+that text against the license shipped with the component; a passing format
+check does not establish which rights the release grants.
+
 ## Troubleshooting
 
 If the format check passes but the full assessment blocks delivery, compare the profiles you selected. A document can be well formed and still lack the product identity or dependency evidence a profile requires. See [common SBOM validation errors](https://embedharbor.com/guides/common-sbom-validation-errors/?utm_source=github&utm_medium=referral&utm_campaign=ehbom&utm_content=walkthrough_errors) for examples.
