@@ -52,7 +52,7 @@ var commands = []commandSpec{
 		name: "inspect", args: "FILE", optional: assessmentFlags,
 		summary:  "See the SBOM overview, components, dependencies and findings.",
 		input:    sbomInput + "\n\n  A completed inspection may contain failures. Use validate for a CI check.",
-		examples: "./ehbom inspect testdata/author.json\n./ehbom inspect testdata/author.json --profile all --details inspect.json\ncat testdata/author.json | ./ehbom inspect - --json",
+		examples: "./ehbom inspect testdata/author.json\n./ehbom inspect testdata/spdx3.json\n./ehbom inspect testdata/author.json --profile all --details inspect.json\ncat testdata/author.json | ./ehbom inspect - --json",
 		exits:    "0 Inspection completed   1 Protected input   2 Usage or file error\n  3 Unsupported or lock mismatch   4 Incomplete assessment",
 	},
 	{

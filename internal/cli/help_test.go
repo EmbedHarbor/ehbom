@@ -58,6 +58,16 @@ func TestDetailedCommandHelp(t *testing.T) {
 	}
 }
 
+func TestInspectHelpIncludesSPDX3Example(t *testing.T) {
+	rc, out, err := runHelpCase(t, "inspect", "--help")
+	if rc != 0 || err != "" {
+		t.Fatalf("inspect --help failed: exit %d, stderr %q", rc, err)
+	}
+	if !strings.Contains(out, "./ehbom inspect testdata/spdx3.json") {
+		t.Errorf("inspect --help omitted SPDX 3.0.1 example:\n%s", out)
+	}
+}
+
 func TestCommandUsageErrors(t *testing.T) {
 	privatePath := "/tmp/" + privateHelpArg + ".json"
 	for _, tc := range []struct {
