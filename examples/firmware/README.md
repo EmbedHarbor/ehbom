@@ -34,6 +34,12 @@ jq -s '
 
 A missing declaration alone cannot establish what shipped. This name check also misses version changes and nested components. For example, libcurl moved from 8.4.0 to 8.5.0. Open [SBOM Diff](https://embedharbor.com/tools/sbom-diff/?utm_source=github&utm_medium=referral&utm_campaign=ehbom&utm_content=firmware_diff) and choose **Load the example pair**, then **Compare locally**, to review the changes in your browser.
 
+### Example supplier question
+
+> Could you help us understand why the HG-100 firmware 1.4.3 SBOM no longer lists `vendor-bootloader`, which was declared in 1.4.2? Could you share the relevant image manifests or build records for both releases so we can compare what was included, and describe any changes in SBOM scan scope so we can check whether a component may still be present but not declared?
+
+If the change cannot yet be verified, record the missing declaration, the evidence requested and the unresolved review status; do not record the component as removed.
+
 ## Repeat the check on a pull request
 
 The [example workflow](../../.github/workflows/firmware-example.yml) runs the [GitHub Action](https://github.com/EmbedHarbor/ehbom-action) on both files, then checks the expected declaration changes separately with jq. It runs on demand or when a pull request touches the example. The two assertions describe these teaching fixtures. Adapt them to your own release policy before using them elsewhere.
