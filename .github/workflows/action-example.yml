@@ -24,19 +24,19 @@ jobs:
           persist-credentials: false
       - name: Check the document format
         id: format
-        uses: EmbedHarbor/ehbom-action@8edb33a74b8f41a021b02c8747e71f09e2bc4a92
+        uses: EmbedHarbor/ehbom-action@7fb59ba29ba6e897615f1da7be39ea8674196313
         with:
           sbom: testdata/author.json
           profile: format
       - name: Expect the default gate to reject this incomplete sample
         id: enforce
         continue-on-error: true
-        uses: EmbedHarbor/ehbom-action@8edb33a74b8f41a021b02c8747e71f09e2bc4a92
+        uses: EmbedHarbor/ehbom-action@7fb59ba29ba6e897615f1da7be39ea8674196313
         with:
           sbom: testdata/author.json
       - name: Review all profiles without failing on BLOCK
         id: review
-        uses: EmbedHarbor/ehbom-action@8edb33a74b8f41a021b02c8747e71f09e2bc4a92
+        uses: EmbedHarbor/ehbom-action@7fb59ba29ba6e897615f1da7be39ea8674196313
         with:
           sbom: testdata/author.json
           profile: all

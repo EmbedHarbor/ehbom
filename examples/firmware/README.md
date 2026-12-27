@@ -1,0 +1,43 @@
+# Both SBOMs passed. Where did the bootloader go?
+
+Harbor Gateway HG-100 firmware 1.4.2 lists a vendor bootloader. The next release lists a new library. The number of top-level components stays at 14. Would you sign off on the new inventory?
+
+[See the full comparison](https://embedharbor.com/examples/firmware-sbom-diff/?utm_source=github&utm_medium=referral&utm_campaign=ehbom&utm_content=firmware_report) · [Get ehbom](https://github.com/EmbedHarbor/ehbom#install)
+
+## Check the two files locally
+
+Use [ehbom v0.1.1](https://github.com/EmbedHarbor/ehbom/releases/tag/v0.1.1) and jq from this directory. Both files are synthetic CycloneDX 1.5 examples from [EmbedHarbor](https://embedharbor.com/examples/). No account or upload is required for this exercise.
+
+```sh
+ehbom validate 1.4.2.cdx.json
+ehbom validate 1.4.3.cdx.json
+```
+
+Each command returns `ALLOW` and exits with code 0 for the default Format profile. These checks examine one file at a time. Adding `--profile all` produces `BLOCK` for both files in v0.1.1. Those additional checks also examine each file independently.
+
+## Check what the supplier declared
+
+Use jq to spot changes in these two small lists. Each top-level name is unique in these fixtures.
+
+```sh
+jq -s '
+  (.[0].components | map(.name)) as $old |
+  (.[1].components | map(.name)) as $new |
+  {missing: ($old - $new), added: ($new - $old)}
+' 1.4.2.cdx.json 1.4.3.cdx.json
+```
+
+| Change in the 1.4.3 SBOM | What to check |
+| --- | --- |
+| `vendor-bootloader` is missing | Ask for the image manifest and the supplier’s SBOM generation settings. Did the build change, or did the scan cover different files? |
+| `libmodbus` appears | Confirm which build change introduced it. |
+
+A missing declaration alone cannot establish what shipped. This name check also misses version changes and nested components. For example, libcurl moved from 8.4.0 to 8.5.0. Open [SBOM Diff](https://embedharbor.com/tools/sbom-diff/?utm_source=github&utm_medium=referral&utm_campaign=ehbom&utm_content=firmware_diff) and choose **Load the example pair**, then **Compare locally**, to review the changes in your browser.
+
+## Repeat the check on a pull request
+
+The [example workflow](../../.github/workflows/firmware-example.yml) runs the [GitHub Action](https://github.com/EmbedHarbor/ehbom-action) on both files, then checks the expected declaration changes separately with jq. It runs on demand or when a pull request touches the example. The two assertions describe these teaching fixtures. Adapt them to your own release policy before using them elsewhere.
+
+## Keep the release record
+
+When a supplier sends a corrected SBOM, which revision did the last release capture? See [how EmbedHarbor tracks SBOM revisions by product version](https://embedharbor.com/solutions/sbom-lifecycle-management/?utm_source=github&utm_medium=referral&utm_campaign=ehbom&utm_content=firmware_teams).
