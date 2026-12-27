@@ -102,6 +102,8 @@ EmbedHarbor supports [SPDX](https://spdx.dev/) as an open standard for exchangin
 
 ## Use it in a build
 
+[Generate a CycloneDX SBOM with Syft or Trivy](https://github.com/EmbedHarbor/ehbom/blob/main/docs/syft-trivy.md) and check it with ehbom. The guide uses one synthetic dependency to show why the two generators can report different dependency links.
+
 ```sh
 ./ehbom validate bom.json --profile all --json
 ```
@@ -132,7 +134,7 @@ This example passes the Format checks. Set `profile: all` to see why the incompl
 
 ## Compare two firmware inventories
 
-**Both SBOMs passed Format. Where did the bootloader go?** Follow the [HG-100 lab](examples/firmware/) to validate two synthetic inventories, then check the changed declarations with jq. Each file lists 14 top-level components. Only the first includes `vendor-bootloader`. [Open the comparison report](https://embedharbor.com/examples/firmware-sbom-diff/?utm_source=github&utm_medium=referral&utm_campaign=ehbom&utm_content=readme_firmware) to see the version changes too.
+**Both SBOMs passed Format. Where did the bootloader go?** Follow the [HG-100 lab](https://github.com/EmbedHarbor/ehbom/tree/main/examples/firmware) to validate two synthetic inventories, then check the changed declarations with jq. Each file lists 14 top-level components. Only the first includes `vendor-bootloader`. [Open the comparison report](https://embedharbor.com/examples/firmware-sbom-diff/?utm_source=github&utm_medium=referral&utm_campaign=ehbom&utm_content=readme_firmware) to see the version changes too.
 
 ## For teams
 
