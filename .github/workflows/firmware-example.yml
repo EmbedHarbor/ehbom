@@ -39,3 +39,30 @@ jobs:
             (($new - $old) == ["libmodbus"])
           ' 1.4.2.cdx.json 1.4.3.cdx.json
           printf '%s\n' 'Both Format checks passed. The new SBOM omits vendor-bootloader and adds libmodbus. Check the build manifest before drawing conclusions about the firmware.' >> "$GITHUB_STEP_SUMMARY"
+      - name: Review baseline across all profiles (advisory)
+        id: baseline_advisory
+        uses: EmbedHarbor/ehbom-action@7fb59ba29ba6e897615f1da7be39ea8674196313
+        with:
+          sbom: examples/firmware/1.4.2.cdx.json
+          profile: all
+          fail-on-block: 'false'
+      - name: Review candidate across all profiles (advisory)
+        id: candidate_advisory
+        uses: EmbedHarbor/ehbom-action@7fb59ba29ba6e897615f1da7be39ea8674196313
+        with:
+          sbom: examples/firmware/1.4.3.cdx.json
+          profile: all
+          fail-on-block: 'false'
+      - name: Assert advisory gate and exit code for both inventories
+        env:
+          BASELINE_GATE: ${{ steps.baseline_advisory.outputs.gate }}
+          BASELINE_CODE: ${{ steps.baseline_advisory.outputs.exit-code }}
+          CANDIDATE_GATE: ${{ steps.candidate_advisory.outputs.gate }}
+          CANDIDATE_CODE: ${{ steps.candidate_advisory.outputs.exit-code }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$BASELINE_GATE" = BLOCK
+          test "$BASELINE_CODE" = 1
+          test "$CANDIDATE_GATE" = BLOCK
+          test "$CANDIDATE_CODE" = 1
