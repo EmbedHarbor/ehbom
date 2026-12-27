@@ -1,0 +1,56 @@
+WEBVTT
+
+00:00:00.240 --> 00:00:03.360
+Let's repair a
+software bill of materials offline.
+
+00:00:03.750 --> 00:00:05.790
+This file lists one library.
+
+00:00:05.980 --> 00:00:07.840
+Which product uses it?
+
+00:00:08.150 --> 00:00:09.830
+The format is valid.
+
+00:00:10.020 --> 00:00:13.280
+Missing product and dependency details
+block delivery.
+
+00:00:13.750 --> 00:00:15.960
+Run fix in interactive mode.
+
+00:00:16.120 --> 00:00:18.800
+Select nine repairs for this sample.
+
+00:00:19.120 --> 00:00:21.420
+Enter the product name and version.
+
+00:00:21.580 --> 00:00:23.850
+Confirm its direct dependencies.
+
+00:00:24.150 --> 00:00:27.090
+Review all nine changes
+and approve them once.
+
+00:00:27.230 --> 00:00:29.310
+The original stays untouched.
+
+00:00:29.720 --> 00:00:31.610
+Check the revision again.
+
+00:00:31.810 --> 00:00:33.100
+The result is allow.
+
+00:00:33.500 --> 00:00:35.370
+Review the remaining warnings.
+
+00:00:35.720 --> 00:00:37.800
+Now undo the entire batch.
+
+00:00:37.980 --> 00:00:41.210
+A byte-by-byte comparison
+confirms an exact match.
+
+00:00:41.760 --> 00:00:44.560
+Try the sample yourself on GitHub.

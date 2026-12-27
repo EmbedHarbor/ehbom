@@ -8,11 +8,15 @@
 
 No account or network connection is required at runtime.
 
-[![Condensed preview of nine repairs, one approval and an undo](docs/media/ehbom-demo-preview.gif)](https://raw.githubusercontent.com/EmbedHarbor/ehbom/main/docs/media/ehbom-demo-45s.mp4)
+**[Play the 45-second demo with sound](https://cdn.jsdelivr.net/gh/EmbedHarbor/ehbom@main/docs/media/ehbom-demo-45s.mp4)** · [Follow the steps in text](docs/walkthrough.md)
 
-[Watch the 45-second demo (MP4, 3.1 MB)](https://raw.githubusercontent.com/EmbedHarbor/ehbom/main/docs/media/ehbom-demo-45s.mp4) · [Follow the same steps in text](docs/walkthrough.md)
+The preview below is silent. Select it to watch the full demo with English narration and on-screen captions.
 
-The silent demo uses excerpts from a real run on the synthetic `testdata/author.json` sample. It condenses the prompts and shows the byte comparison after undo.
+[![Play the narrated demo of nine repairs, one approval and an undo](docs/media/ehbom-demo-preview.gif)](https://cdn.jsdelivr.net/gh/EmbedHarbor/ehbom@main/docs/media/ehbom-demo-45s.mp4)
+
+The demo condenses a real run on the synthetic `testdata/author.json` sample. It shows nine repairs, one approval and a byte-for-byte check after undo.
+
+[Download the MP4](https://raw.githubusercontent.com/EmbedHarbor/ehbom/main/docs/media/ehbom-demo-45s.mp4) · English subtitles in [WebVTT](https://raw.githubusercontent.com/EmbedHarbor/ehbom/main/docs/media/ehbom-demo-45s.en.vtt) or [SRT](https://raw.githubusercontent.com/EmbedHarbor/ehbom/main/docs/media/ehbom-demo-45s.en.srt)
 
 ## Install
 
