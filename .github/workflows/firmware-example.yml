@@ -1,0 +1,41 @@
+name: Check the HG-100 firmware example
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'examples/firmware/**'
+      - '.github/workflows/firmware-example.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - name: Validate baseline format
+        uses: EmbedHarbor/ehbom-action@7fb59ba29ba6e897615f1da7be39ea8674196313
+        with:
+          sbom: examples/firmware/1.4.2.cdx.json
+          profile: format
+      - name: Validate candidate format
+        uses: EmbedHarbor/ehbom-action@7fb59ba29ba6e897615f1da7be39ea8674196313
+        with:
+          sbom: examples/firmware/1.4.3.cdx.json
+          profile: format
+      - name: Check the teaching example for two expected changes
+        working-directory: examples/firmware
+        shell: bash
+        run: |
+          set -euo pipefail
+          jq -es '
+            (.[0].components | map(.name)) as $old |
+            (.[1].components | map(.name)) as $new |
+            (($old - $new) == ["vendor-bootloader"]) and
+            (($new - $old) == ["libmodbus"])
+          ' 1.4.2.cdx.json 1.4.3.cdx.json
+          printf '%s\n' 'Both Format checks passed. The new SBOM omits vendor-bootloader and adds libmodbus. Check the build manifest before drawing conclusions about the firmware.' >> "$GITHUB_STEP_SUMMARY"

@@ -18,6 +18,8 @@ The demo condenses a real run on the synthetic `testdata/author.json` sample. It
 
 [Download the MP4](https://raw.githubusercontent.com/EmbedHarbor/ehbom/main/docs/media/ehbom-demo-45s.mp4) · English subtitles in [WebVTT](https://raw.githubusercontent.com/EmbedHarbor/ehbom/main/docs/media/ehbom-demo-45s.en.vtt) or [SRT](https://raw.githubusercontent.com/EmbedHarbor/ehbom/main/docs/media/ehbom-demo-45s.en.srt)
 
+Prefer to try a sample first? [Open the hosted validator](https://embedharbor.com/tools/sbom-validator-and-repair/?utm_source=github&utm_medium=referral&utm_campaign=ehbom&utm_content=readme_sample) and select **Try a sample SBOM**. The service processes uploaded files on its servers. For private SBOMs, run ehbom offline.
+
 ## Install
 
 **Homebrew on macOS and Linux** (Apple Silicon, Arm64 or x86-64)
@@ -43,8 +45,6 @@ Choose the `windows-amd64.zip` or `windows-arm64.zip` asset under [Releases](htt
 Use a local drive with Windows access controls and an existing `%APPDATA%` directory for repair history. Choose ordinary directories without junctions or symlinks. The optional automated demo uses PowerShell 7 and runs with `./conformance/allow.ps1`.
 
 **Direct downloads** for macOS and Linux are available as tarballs. Each stable release includes [Sigstore signatures and verification steps](docs/releasing.md). Apple notarization and Windows Authenticode are unavailable. Your OS may display a trust prompt.
-
-Prefer to explore the example first? [Try a sample SBOM in your browser](https://embedharbor.com/tools/sbom-validator-and-repair/?utm_source=github&utm_medium=referral&utm_campaign=ehbom&utm_content=readme_sample). The hosted tool sends uploaded files to EmbedHarbor for assessment. Use the offline CLI for private files.
 
 ## Try it in a minute
 
@@ -122,17 +122,21 @@ Every command has its own help, for example `./ehbom fix --help`.
 Add the [official ehbom action](https://github.com/EmbedHarbor/ehbom-action) after checkout in a read-only job. Replace the sample path with your SBOM.
 
 ```yaml
-- uses: EmbedHarbor/ehbom-action@8edb33a74b8f41a021b02c8747e71f09e2bc4a92
+- uses: EmbedHarbor/ehbom-action@7fb59ba29ba6e897615f1da7be39ea8674196313
   with:
     sbom: testdata/author.json
-    profile: all
+    profile: format
 ```
 
-This example deliberately fails on the incomplete sample. Use `profile: format` to check its structure alone. The [working example](.github/workflows/action-example.yml) demonstrates both outcomes, advisory mode and local JSON and SARIF reports. The action downloads a pinned CLI archive and validates the file on the runner. It does not upload the SBOM or the reports.
+This example passes the Format checks. Set `profile: all` to see why the incomplete sample returns BLOCK. Add `fail-on-block: 'false'` to review the findings without failing the step on BLOCK. The [working example](.github/workflows/action-example.yml) demonstrates both outcomes, advisory mode and local JSON and SARIF reports. The action downloads a pinned CLI archive and validates the file on the runner. It does not upload the SBOM or the reports.
+
+## Compare two firmware inventories
+
+**Both SBOMs passed Format. Where did the bootloader go?** Follow the [HG-100 lab](examples/firmware/) to validate two synthetic inventories, then check the changed declarations with jq. Each file lists 14 top-level components. Only the first includes `vendor-bootloader`. [Open the comparison report](https://embedharbor.com/examples/firmware-sbom-diff/?utm_source=github&utm_medium=referral&utm_campaign=ehbom&utm_content=readme_firmware) to see the version changes too.
 
 ## For teams
 
-When a product has multiple releases, [track SBOM revisions across releases](https://embedharbor.com/solutions/sbom-lifecycle-management/?utm_source=github&utm_medium=referral&utm_campaign=ehbom&utm_content=readme_teams) with EmbedHarbor. The CLI works independently and never sends files to this service.
+A supplier sent a corrected SBOM. Which revision did your last product release capture? [See how EmbedHarbor tracks SBOM revisions by product version](https://embedharbor.com/solutions/sbom-lifecycle-management/?utm_source=github&utm_medium=referral&utm_campaign=ehbom&utm_content=readme_teams). The CLI and GitHub Action work independently and never send files to this service.
 
 ## Join the project
 
