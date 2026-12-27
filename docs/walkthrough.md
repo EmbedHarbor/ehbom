@@ -2,6 +2,8 @@
 
 Run from a fresh clone after [building the CLI](../README.md#try-it-in-a-minute). All answers on this page are synthetic. They describe one invented application that directly uses `sample@1.0.0`.
 
+To preview just the author change before trying the interactive repair, [read the author facts](author-facts.md).
+
 ```sh
 ./ehbom inspect testdata/author.json
 ./ehbom validate testdata/author.json --profile all
