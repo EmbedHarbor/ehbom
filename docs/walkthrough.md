@@ -142,6 +142,34 @@ document's `hasExtractedLicensingInfos` and read its `extractedText`. Check
 that text against the license shipped with the component; a passing format
 check does not establish which rights the release grants.
 
+## Compare package versions in SPDX 3.0.1
+
+Use `jq` to find the `software_Package` in each file's `@graph`. Both describe
+`demo`. Only the first declares `software_packageVersion` (`1.0`).
+
+```sh
+jq -r '."@graph"[] | select(.type == "software_Package") |
+  [input_filename, .name, (.software_packageVersion // "missing")] | @tsv' \
+  testdata/spdx3.json testdata/spdx3-missing.json
+```
+
+Compare the default Format check with the full assessment from the repository root.
+
+```sh
+for file in testdata/spdx3.json testdata/spdx3-missing.json; do
+  ./ehbom validate "$file"
+  echo "$file (Format) exit $?"
+  ./ehbom validate "$file" --profile all
+  echo "$file (all) exit $?"
+done
+```
+
+Both files pass Format (`ALLOW`, exit 0). Both block with `--profile all`
+(`BLOCK`, exit 1) because they share other findings, including CISA 2.3
+`Component identifiers`. Compare the CISA sections to see the difference.
+Only `spdx3-missing.json` reports `FAILED  2.2  Component version` at
+`/@graph/3`. BSI also flags `/@graph/3/software_packageVersion` in that file.
+
 ## Troubleshooting
 
 If the format check passes but the full assessment blocks delivery, compare the profiles you selected. A document can be well formed and still lack the product identity or dependency evidence a profile requires. See [common SBOM validation errors](https://embedharbor.com/guides/common-sbom-validation-errors/?utm_source=github&utm_medium=referral&utm_campaign=ehbom&utm_content=walkthrough_errors) for examples.
