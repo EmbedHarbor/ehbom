@@ -42,7 +42,9 @@ If the change cannot yet be verified, record the missing declaration, the eviden
 
 ## Repeat the check on a pull request
 
-The [example workflow](../../.github/workflows/firmware-example.yml) runs the [GitHub Action](https://github.com/EmbedHarbor/ehbom-action) on both files, then checks the expected declaration changes separately with jq. It runs on demand or when a pull request touches the example. The two assertions describe these teaching fixtures. Adapt them to your own release policy before using them elsewhere.
+The [example workflow](../../.github/workflows/firmware-example.yml) runs on demand or when a pull request touches the example. It uses [ehbom SBOM Validator](https://github.com/marketplace/actions/ehbom-sbom-validator) to check the format of both files, then uses jq to check which names changed.
+
+Why does the job pass when both inventories show `BLOCK`? The last two validation steps use `profile: all` and `fail-on-block: 'false'`. The job checks that both steps report `gate=BLOCK` and `exit-code=1` in their outputs. Those are the expected results for these fixtures. To enforce the gate in your own workflow, omit `fail-on-block` or set it to `'true'`.
 
 ## Keep the release record
 

@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Find [ehbom SBOM Validator on GitHub Marketplace](https://github.com/marketplace/actions/ehbom-sbom-validator) and [see how to interpret advisory results](examples/firmware/#repeat-the-check-on-a-pull-request).
+- Thanks to [@namanraii](https://github.com/namanraii) for [testing advisory mode on both firmware releases](https://github.com/EmbedHarbor/ehbom/pull/19) and [@THEclaudi1](https://github.com/THEclaudi1) for [a supplier follow-up that keeps the missing declaration open for review](https://github.com/EmbedHarbor/ehbom/pull/20).
+- Thanks to [@GodBoii](https://github.com/GodBoii) for [showing how to resolve a local SPDX license reference](https://github.com/EmbedHarbor/ehbom/pull/21), [@pr8hvi](https://github.com/pr8hvi) for [testing the product prompt's display limit](https://github.com/EmbedHarbor/ehbom/pull/22) and [@Pybsama](https://github.com/Pybsama) for [tracing the author facts to a repair preview](https://github.com/EmbedHarbor/ehbom/pull/23).
 - [Generate and check CycloneDX JSON with Syft or Trivy](docs/syft-trivy.md) from the same synthetic manifest.
 - Validate two [synthetic firmware inventories](examples/firmware/) and check the changed declarations in a pull request.
 - Thanks to [@Anshieee](https://github.com/Anshieee) for the [SPDX 2.3 walkthrough](https://github.com/EmbedHarbor/ehbom/pull/11) and the [SPDX 3.0.1 help example and test](https://github.com/EmbedHarbor/ehbom/pull/12).

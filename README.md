@@ -121,7 +121,7 @@ Every command has its own help, for example `./ehbom fix --help`.
 
 ### GitHub Actions
 
-Add the [official ehbom action](https://github.com/EmbedHarbor/ehbom-action) after checkout in a read-only job. Replace the sample path with your SBOM.
+Find [ehbom SBOM Validator on GitHub Marketplace](https://github.com/marketplace/actions/ehbom-sbom-validator) or [review the action source](https://github.com/EmbedHarbor/ehbom-action). Add this step after checkout in a read-only job and replace the sample path with your SBOM.
 
 ```yaml
 - uses: EmbedHarbor/ehbom-action@7fb59ba29ba6e897615f1da7be39ea8674196313
