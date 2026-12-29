@@ -58,11 +58,17 @@ try {
     $env:XDG_CONFIG_HOME = $env:APPDATA
     $env:HOME = (New-Item -ItemType Directory -Path 'home').FullName
     $null = New-Item -ItemType Directory -Path 'testdata'
-    Copy-Item -LiteralPath (Join-Path $PSScriptRoot "../$src") -Destination $src
+    foreach ($file in $src, 'testdata/spdx-valid.json', 'testdata/spdx-invalid.json') {
+        Copy-Item -LiteralPath (Join-Path $PSScriptRoot "../$file") -Destination $file
+    }
     Assert-Source
     $version = Invoke-Cli 0 @('version')
     if ($version -cnotmatch '^ehbom \d+\.\d+\.\d+(-[\w.-]+)?$' -or
         ($ExpectedVersion -and $version -cne "ehbom $ExpectedVersion")) { throw "Unexpected version '$version'" }
+    # Run the documented SPDX examples from the checkout or extracted ZIP.
+    Assert-Contains (Invoke-Cli 0 @('validate', 'testdata/spdx-valid.json')) 'ALLOW'
+    Assert-Contains (Invoke-Cli 1 @('validate', 'testdata/spdx-invalid.json')) @('BLOCK', '/creationInfo/created')
+
     Assert-Contains (Invoke-Cli 0 @('inspect', $src)) @('Revision 1', 'sample@1.0.0')
     $log = Invoke-Cli 1 @('validate', $src, '--profile', 'all', '--details', 'before.json')
     if ((Get-Content before.json -Raw | ConvertFrom-Json).gate -cne 'BLOCK') { throw 'Expected initial BLOCK' }

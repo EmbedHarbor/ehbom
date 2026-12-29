@@ -88,7 +88,7 @@ The original is preserved. Low-level `apply` bundles stay separate from interact
 
 ## Validate an SPDX 2.3 file
 
-This short check uses the bundled SPDX 2.3 synthetic fixtures and runs independently of the repair tutorial above.
+A source checkout includes both synthetic SPDX 2.3 files. If you extracted a v0.1.1 archive, save [spdx-valid.json](https://raw.githubusercontent.com/EmbedHarbor/ehbom/v0.1.1/testdata/spdx-valid.json) and [spdx-invalid.json](https://raw.githubusercontent.com/EmbedHarbor/ehbom/v0.1.1/testdata/spdx-invalid.json) in its `testdata/` directory first. Run these shell commands from the directory containing `./ehbom` and `testdata/`. For [Homebrew and PowerShell examples](../README.md#spdx-support), see the README.
 
 ```sh
 ./ehbom inspect testdata/spdx-valid.json
