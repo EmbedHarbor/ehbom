@@ -85,6 +85,8 @@ restored     BLOCK     byte-for-byte match with the original
 
 ## SPDX support
 
+ehbom is [listed in the SPDX Tool Directory](https://spdx.dev/use/spdx-tools/?application=ehbom).
+
 EmbedHarbor supports [SPDX](https://spdx.dev/) as an open standard for exchanging software bills of materials. ehbom reads SPDX 2.3 JSON and SPDX 3.0.1 JSON-LD. To explore the checks, run `ehbom validate testdata/spdx-valid.json` and then `ehbom validate testdata/spdx-invalid.json` from the project directory with ehbom on your PATH. Expect exit codes 0 and 1 respectively. Available repairs depend on the document and the evidence you provide.
 
 ## What gets checked?
