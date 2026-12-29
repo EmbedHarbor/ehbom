@@ -8,6 +8,10 @@
 
 No account or network connection is required at runtime.
 
+**Would you approve the next firmware release?** Both sample SBOMs pass format checks and list the same number of top-level components. Only the older one lists the bootloader. [See the comparison in EmbedHarbor](https://embedharbor.com/examples/firmware-sbom-diff/?utm_source=github&utm_medium=referral&utm_campaign=release_review&utm_content=cli) without signing up or uploading a file, or [try it offline](examples/firmware).
+
+[Join the five-team release review pilot](https://github.com/EmbedHarbor/ehbom/discussions/17) using the public samples. Please keep private SBOMs and build records out of the discussion.
+
 **[Play the 45-second demo with sound](https://cdn.jsdelivr.net/gh/EmbedHarbor/ehbom@main/docs/media/ehbom-demo-45s.mp4)** · [Follow the steps in text](docs/walkthrough.md)
 
 The preview below is silent. Select it to watch the full demo with English narration and on-screen captions.
@@ -103,6 +107,8 @@ EmbedHarbor supports [SPDX](https://spdx.dev/) as an open standard for exchangin
 **Read the remaining warnings and unassessed items even after ALLOW.** This decision applies to the selected checks. The CLI cannot establish the truth of supplied facts, signature trust, completeness of external evidence or legal compliance. See [scope and limitations](docs/scope.md).
 
 ## Use it in a build
+
+[Check an SPDX SBOM exported from GitHub](docs/github-export.md). Find the package behind a missing license reference, or reproduce the finding with a synthetic file.
 
 [Generate a CycloneDX SBOM with Syft or Trivy](https://github.com/EmbedHarbor/ehbom/blob/main/docs/syft-trivy.md) and check it with ehbom. The guide uses one synthetic dependency to show why the two generators can report different dependency links.
 
