@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Include both [SPDX 2.3 examples](README.md#spdx-support) in release archives and check their expected results in the packaged CLI tests. The README links to both files for v0.1.1 users.
 - Find [ehbom SBOM Validator on GitHub Marketplace](https://github.com/marketplace/actions/ehbom-sbom-validator) and [see how to interpret advisory results](examples/firmware/#repeat-the-check-on-a-pull-request).
 - Thanks to [@namanraii](https://github.com/namanraii) for [testing advisory mode on both firmware releases](https://github.com/EmbedHarbor/ehbom/pull/19) and [@THEclaudi1](https://github.com/THEclaudi1) for [a supplier follow-up that keeps the missing declaration open for review](https://github.com/EmbedHarbor/ehbom/pull/20).
 - Thanks to [@GodBoii](https://github.com/GodBoii) for [showing how to resolve a local SPDX license reference](https://github.com/EmbedHarbor/ehbom/pull/21), [@pr8hvi](https://github.com/pr8hvi) for [testing the product prompt's display limit](https://github.com/EmbedHarbor/ehbom/pull/22) and [@Pybsama](https://github.com/Pybsama) for [tracing the author facts to a repair preview](https://github.com/EmbedHarbor/ehbom/pull/23).

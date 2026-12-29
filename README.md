@@ -38,7 +38,7 @@ The test runs a complete repair and undo with the bundled synthetic SBOM. Find i
 
 **Windows** (x64 or Arm64)
 
-Choose the `windows-amd64.zip` or `windows-arm64.zip` asset under [Releases](https://github.com/EmbedHarbor/ehbom/releases). [Verify the download](docs/releasing.md), extract it and open PowerShell in the extracted `ehbom` directory.
+From [Releases](https://github.com/EmbedHarbor/ehbom/releases), download the ZIP ending in `-windows-amd64.zip` for x64 or `-windows-arm64.zip` for Arm64. [Verify the download](docs/releasing.md), extract it and open PowerShell in the extracted `ehbom` directory.
 
 ```powershell
 .\ehbom.exe version
@@ -91,7 +91,32 @@ restored     BLOCK     byte-for-byte match with the original
 
 ehbom is [listed in the SPDX Tool Directory](https://spdx.dev/use/spdx-tools/?application=ehbom).
 
-EmbedHarbor supports [SPDX](https://spdx.dev/) as an open standard for exchanging software bills of materials. ehbom reads SPDX 2.3 JSON and SPDX 3.0.1 JSON-LD. To explore the checks, run `ehbom validate testdata/spdx-valid.json` and then `ehbom validate testdata/spdx-invalid.json` from the project directory with ehbom on your PATH. Expect exit codes 0 and 1 respectively. Available repairs depend on the document and the evidence you provide.
+EmbedHarbor supports [SPDX](https://spdx.dev/) as an open standard for exchanging software bills of materials. ehbom reads SPDX 2.3 JSON and SPDX 3.0.1 JSON-LD. Available repairs depend on the document and the evidence you provide.
+
+**Try two synthetic SPDX 2.3 files.** A source checkout already includes both in `testdata/`. For v0.1.1, download [spdx-valid.json](https://raw.githubusercontent.com/EmbedHarbor/ehbom/v0.1.1/testdata/spdx-valid.json) and [spdx-invalid.json](https://raw.githubusercontent.com/EmbedHarbor/ehbom/v0.1.1/testdata/spdx-invalid.json). Keep the exact filenames, including the `.json` extension. Once saved, the checks run offline.
+
+**Homebrew or another CLI on your PATH** — Save the downloads together in a working directory. Open a terminal there.
+
+```sh
+ehbom validate spdx-valid.json
+ehbom validate spdx-invalid.json
+```
+
+**Extracted archive or source build** — For a v0.1.1 ZIP or tarball, put the downloads in the extracted `ehbom/testdata/` directory. Run from the directory containing the executable and `testdata/`.
+
+```sh
+./ehbom validate testdata/spdx-valid.json
+./ehbom validate testdata/spdx-invalid.json
+```
+
+In Windows PowerShell, use these commands instead.
+
+```powershell
+.\ehbom.exe validate .\testdata\spdx-valid.json
+.\ehbom.exe validate .\testdata\spdx-invalid.json
+```
+
+The first file returns `ALLOW` (exit 0). The second omits the creation timestamp at `/creationInfo/created` and returns `BLOCK` (exit 1). If you see `FILE_IO` (exit 2), check the filename and directory. [Explore the results](docs/walkthrough.md#validate-an-spdx-23-file).
 
 ## What gets checked?
 

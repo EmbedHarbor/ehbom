@@ -12,7 +12,7 @@ trap 'rm -rf "$work"' EXIT
 export HOME="$work/home" XDG_CONFIG_HOME="$work/config"
 src=testdata/author.json
 mkdir "$HOME" "$work/testdata"
-cp "$src" "$work/$src"
+cp "$src" testdata/spdx-valid.json testdata/spdx-invalid.json "$work/testdata/"
 cd "$work"
 
 check_source() {
@@ -37,6 +37,13 @@ match() {
   expect 0 compare "$1" "$2"
   grep -Fq MATCH log
 }
+
+# Run the documented SPDX examples from the checkout or extracted archive.
+expect 0 validate testdata/spdx-valid.json
+grep -Fq ALLOW log
+expect 1 validate testdata/spdx-invalid.json
+grep -Fq BLOCK log
+grep -Fq /creationInfo/created log
 
 check_source
 expect 0 inspect "$src"

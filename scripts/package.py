@@ -19,6 +19,7 @@ ASSETS = (
     "internal/repair/README.md", "docs/walkthrough.md", "docs/scope.md",
     "docs/roadmap.md", "docs/releasing.md",
     "conformance/allow.sh", "conformance/allow.ps1",
+    "testdata/spdx-valid.json", "testdata/spdx-invalid.json",
     "testdata/author.json", "testdata/bom.json",
     "testdata/facts.json", "testdata/author-facts.json",
 )
