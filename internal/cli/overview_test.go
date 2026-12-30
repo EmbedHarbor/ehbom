@@ -138,6 +138,34 @@ func TestOverviewNestedComponents(t *testing.T) {
 	}
 }
 
+func TestOverviewRepeatedComponentNames(t *testing.T) {
+	const doc = `{"bomFormat":"CycloneDX","specVersion":"1.6","version":1,"components":[
+		{"type":"library","name":"one"},
+		{"type":"library","name":"two"},
+		{"type":"library","name":"three"},
+		{"type":"library","name":"one"}`
+	for _, tc := range []struct {
+		name, extra, want string
+	}{
+		{"three distinct names", "", "Components 4 one, two, three"},
+		{"four distinct names", `,{"type":"library","name":"four"}`, "Components 5 one, two, three, …"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			out := reviewText(t, []byte(doc+tc.extra+`]}`))
+			for _, line := range strings.Split(out, "\n") {
+				line = strings.Join(strings.Fields(line), " ")
+				if strings.HasPrefix(line, "Components ") {
+					if line != tc.want {
+						t.Fatalf("component line = %q, want %q", line, tc.want)
+					}
+					return
+				}
+			}
+			t.Fatal("missing component line")
+		})
+	}
+}
+
 func TestHumanOverviewAndPrivateSummary(t *testing.T) {
 	src := read(t, "../../testdata/author.json")
 	for _, tc := range []struct {
