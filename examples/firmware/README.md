@@ -15,6 +15,22 @@ ehbom validate 1.4.3.cdx.json
 
 Each command returns `ALLOW` and exits with code 0 for the default Format profile. These checks examine one file at a time. Adding `--profile all` produces `BLOCK` for both files in v0.1.1. Those additional checks also examine each file independently.
 
+### Why does `ehbom inspect` count 16 components?
+
+In each file, jq counts 14 entries in the top-level `components` array. The CLI overview also counts the product in `metadata.component` and `openssl-libcrypto` nested under `openssl`. The last command prints those two names.
+
+```sh
+for file in 1.4.2.cdx.json 1.4.3.cdx.json; do
+  printf '%s\n' "$file"
+  jq '.components | length' "$file"
+  ehbom inspect "$file"
+  jq -r '.metadata.component.name,
+    (.components[] | select(.name == "openssl") | .components[].name)' "$file"
+done
+```
+
+Matching counts alone cannot tell you which components changed.
+
 ## Check what the supplier declared
 
 Use jq to spot changes in these two small lists. Each top-level name is unique in these fixtures.
