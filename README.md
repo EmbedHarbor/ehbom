@@ -173,6 +173,16 @@ This example passes the Format checks. Set `profile: all` to see why the incompl
 
 A supplier sent a corrected SBOM. Which revision did your last product release capture? [See how EmbedHarbor tracks SBOM revisions by product version](https://embedharbor.com/solutions/sbom-lifecycle-management/?utm_source=github&utm_medium=referral&utm_campaign=ehbom&utm_content=readme_teams). The CLI and GitHub Action work independently and never send files to this service.
 
+### When the same repair comes back
+
+Keep the original file and compare your local repair before using it in a release. Three examples show what an EmbedHarbor workspace can add after that check.
+
+- [Save a correction as its own revision](https://embedharbor.com/resources/use-cases/repair-an-sbom-without-losing-the-original/?utm_source=github&utm_medium=referral&utm_campaign=release_review&utm_content=cli_repair) so a reviewer can compare it with the original.
+- [Reuse a verified rule on future uploads](https://embedharbor.com/resources/use-cases/reuse-sbom-repair-rules/?utm_source=github&utm_medium=referral&utm_campaign=release_review&utm_content=cli_rules) and test how it treats an existing value.
+- [Reconstruct the evidence available at shipment](https://embedharbor.com/resources/use-cases/reconstruct-release-evidence/?utm_source=github&utm_medium=referral&utm_campaign=release_review&utm_content=cli_evidence) without counting a later assessment.
+
+[Run the rule example offline](https://github.com/EmbedHarbor/.github/tree/main/examples/sbom-rules/) with Python. It uses synthetic files and runs separately from the CLI.
+
 ## Join the project
 
 [Pick a good first issue](https://github.com/EmbedHarbor/ehbom/labels/good%20first%20issue). A useful first contribution is a small synthetic example that exposes an ambiguous diagnostic. Include the command you ran, the actual result and the relevant specification section. [Ask a question](https://github.com/EmbedHarbor/ehbom/discussions), [report a bug](https://github.com/EmbedHarbor/ehbom/issues/new/choose) or read the [roadmap](docs/roadmap.md).
