@@ -327,6 +327,9 @@ func (o options) execute(ctx context.Context, in io.Reader, out io.Writer) (any,
 	if ctx.Err() != nil {
 		return nil, 4, engine.ErrRun
 	}
+	if o.command == "review" || o.command == "revalidate" || o.command == "diff" || o.command == "validate" && (slices.Contains(o.profiles, "quality") || flags["inventory-scope"] != "" || flags["scope-evidence"] != "" || flags["policy"] != "") {
+		return o.delivery(ctx, raw, out)
+	}
 	switch o.command {
 	case "fix":
 		return o.fix(ctx, raw, in, out)

@@ -165,6 +165,34 @@ Find [ehbom SBOM Validator on GitHub Marketplace](https://github.com/marketplace
 
 This example passes the Format checks. Set `profile: all` to see why the incomplete sample returns BLOCK. Add `fail-on-block: 'false'` to review the findings without failing the step on BLOCK. The [working example](.github/workflows/action-example.yml) demonstrates both outcomes, advisory mode and local JSON and SARIF reports. The action downloads a pinned CLI archive and validates the file on the runner. It does not upload the SBOM or the reports.
 
+## Review a supplier delivery (source build)
+
+Run the standalone quality checks on CycloneDX 1.4–1.7 JSON or SPDX 2.3 JSON. SPDX 3.0.1 JSON-LD has partial coverage. Format, CISA, BSI and CRA outcomes remain independent.
+
+```sh
+ehbom validate bom.json --profile quality --inventory-scope delivery --json
+ehbom review bom.json --policy supplier --output review.json
+ehbom revalidate revised.json --baseline review.json --original bom.json --output verification.json
+ehbom diff bom.json next-release.json --quality --output changes.json
+```
+
+The default scope is `full`. Delivery scope folds documented exclusions, asks for evidence on unknown components and keeps broken references visible. The default `supplier` policy blocks corrections and evidence requests. The `strict` policy also blocks recommendations.
+
+Pass `--scope-evidence scope.json` to apply the web tool’s exported decisions or supply a file like this one. Replace the placeholder with the source SHA-256. Give each component path at most one decision, either `included` or `excluded`. The primary product always stays in scope.
+
+```json
+{
+  "source": "<64 lowercase hex digits from the review's source field>",
+  "decisions": [
+    {"path": "/components/0", "scope": "excluded", "evidence": "Image manifest, build 42"}
+  ]
+}
+```
+
+A blocked review still writes the requested report. Keep the original file and the private review together. Revalidation reruns the original check and verifies the saved baseline. Supply fresh scope evidence for a revised input. For a different release use `diff --quality`, which leaves earlier requests open for review.
+
+Use `--json` for a redacted CI summary. Explicit report files contain component identities and evidence. Exit codes are 0 for pass or suggestions only, 1 for blocked, 2 for usage or file errors, 3 for unsupported or incomparable inputs, and 4 for incomplete coverage.
+
 ## Compare two firmware inventories
 
 **Both SBOMs passed Format. Where did the bootloader go?** Follow the [HG-100 lab](https://github.com/EmbedHarbor/ehbom/tree/main/examples/firmware) to validate two synthetic inventories, then check the changed declarations with jq. Each file lists 14 top-level components. Only the first includes `vendor-bootloader`. [Open the comparison report](https://embedharbor.com/examples/firmware-sbom-diff/?utm_source=github&utm_medium=referral&utm_campaign=ehbom&utm_content=readme_firmware) to see the version changes too.

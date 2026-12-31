@@ -12,6 +12,13 @@ type optionSpec struct {
 }
 
 var flags = map[string]optionSpec{
+	"inventory-scope":    {"MODE", "Choose full (default) or delivery for quality."},
+	"scope-evidence":     {"PATH", "Digest-bound component scope decisions (JSON)."},
+	"policy":             {"NAME", "Supplier (default) or strict quality policy."},
+	"output":             {"PATH", "Save a new private delivery report (JSON)."},
+	"original":           {"PATH", "Original SBOM bound to the saved review."},
+	"baseline":           {"PATH", "Private report produced by review --output."},
+	"quality":            {"", "Compare delivery quality across two releases."},
 	"profile":            {"LIST", "Select format (default), cisa, bsi, cra or all.\nFormat always runs. Use commas or repeat --profile.\nProfiles include CISA 2026, BSI TR-03183-2 v2.1.0\nand EU CRA SBOM Readiness."},
 	"strict":             {"", "Require an embedded signature with the CISA profile.\nThis check does not establish signer trust."},
 	"detached-signature": {"", "Declare a detached signature and prevent repairs."},
@@ -48,6 +55,9 @@ const validationExits = "0 ALLOW   1 BLOCK   2 Usage or file error   3 Unsupport
 const repairExits = "0 Operation completed   2 Usage or file error   3 Lock mismatch\n  4 Incomplete assessment   5 Repair refused"
 
 var commands = []commandSpec{
+	{name: "review", args: "FILE", optional: "inventory-scope scope-evidence policy output", summary: "Create a supplier remediation checklist.", input: "FILE   CycloneDX or SPDX JSON.", examples: "ehbom review bom.json --policy supplier --output review.json", exits: validationExits},
+	{name: "revalidate", args: "FILE", required: "baseline original", optional: "inventory-scope scope-evidence policy output", summary: "Recheck the same delivery against a saved supplier review.", input: "FILE   Revised CycloneDX or SPDX JSON.", examples: "ehbom revalidate revised.json --baseline review.json --original bom.json", exits: validationExits},
+	{name: "diff", args: "BEFORE AFTER", required: "quality", optional: "inventory-scope scope-evidence policy output", summary: "Show release changes without automatically closing prior requests.", input: "BEFORE AFTER   Two JSON inventories.", examples: "ehbom diff old.json new.json --quality", exits: validationExits},
 	{
 		name: "inspect", args: "FILE", optional: assessmentFlags,
 		summary:  "See the SBOM overview, components, dependencies and findings.",
@@ -56,8 +66,8 @@ var commands = []commandSpec{
 		exits:    "0 Inspection completed   1 Protected input   2 Usage or file error\n  3 Unsupported or lock mismatch   4 Incomplete assessment",
 	},
 	{
-		name: "validate", args: "FILE", optional: assessmentFlags,
-		summary:  "Check an SBOM against selected profiles and return a CI exit code.",
+		name: "validate", args: "FILE", optional: assessmentFlags + " inventory-scope scope-evidence policy",
+		summary:  "Check selected profiles or use --profile quality for a delivery gate.",
 		input:    sbomInput + "\n\n  ALLOW applies only to the selected checks. Review any coverage gaps.",
 		examples: "./ehbom validate testdata/author.json\n./ehbom validate testdata/author.json --profile all --details checks.json\n./ehbom validate testdata/author.json --profile cisa,bsi --strict --json\ncat testdata/author.json | ./ehbom validate - --profile cra",
 		exits:    validationExits + "\n\n  The author sample passes Format alone. With --profile all it returns\n  BLOCK (1) because required information is missing.",

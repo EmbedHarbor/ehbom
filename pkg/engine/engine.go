@@ -36,7 +36,8 @@ var (
 func Capabilities() object {
 	return object{"version": Version, "contractVersion": c.Version, "offline": true, "conformance": "CANDIDATE",
 		"profiles": []string{"format", "cisa", "bsi", "cra"}, "cyclonedx": []string{"1.4", "1.5", "1.6", "1.7"}, "spdx": []string{"2.3", "3.0.1"},
-		"rules": profile.Identity(), "resources": format.Identity(), "limits": limits, "repairMethods": repair.Methods(), "signing": false}
+		"delivery": object{"profileId": profile.DeliveryProfile, "commands": []string{"validate --profile quality", "review", "revalidate", "diff --quality"}, "scopes": []string{"full", "delivery"}, "policies": []string{"supplier", "strict"}, "inputs": []string{"CycloneDX JSON", "SPDX JSON"}},
+		"rules":    profile.Identity(), "resources": format.Identity(), "limits": limits, "repairMethods": repair.Methods(), "signing": false}
 }
 func fingerprint(raw []byte, s c.Scope) c.Lock {
 	return c.Lock{Kind: "run-lock", ContractVersion: c.Version, Source: c.Identify(raw), Scope: s, Core: Version, Rules: profile.Identity(), Resources: format.Identity(), Limits: limits}
